@@ -254,3 +254,219 @@
     padding: 10px 12px !important;
   }
 }
+
+@media (max-width: 767px) {
+  /* Keep sticky elements anchored to the viewport. */
+  html, body, #root {
+    overflow-x: clip !important;
+  }
+
+  #root {
+    --gutter: clamp(1rem, 5.5vw, 2.5rem);
+  }
+
+  nav > .absolute {
+    position: relative;
+    left: auto;
+    translate: none;
+    order: -1;
+  }
+
+  nav button, nav a {
+    min-height: 44px;
+    background: rgb(12 12 12 / 75%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    backdrop-filter: blur(16px);
+  }
+
+  nav .top-full {
+    flex-direction: row;
+    width: max-content;
+    gap: 6px;
+  }
+
+  nav + section {
+    min-height: 360px;
+  }
+
+  nav + section h1 {
+    top: max(76px, 15svh);
+    line-height: 1.02;
+    text-shadow: 0 2px 22px #0009;
+  }
+
+  nav + section h1 > span {
+    font-size: clamp(2.5rem, min(14vw, 9svh), 4.75rem);
+  }
+
+  nav + section h1 > div {
+    margin-top: 1rem;
+  }
+
+  nav + section .bottom-8 {
+    white-space: nowrap;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  #about {
+    padding: 5rem var(--gutter) 2rem;
+    min-height: auto;
+  }
+
+  #about > div {
+    gap: 1.5rem;
+    max-width: 34rem;
+  }
+
+  #about .space-y-12 {
+    font-size: clamp(1.0625rem, 4.7vw, 1.375rem);
+    line-height: 1.5;
+  }
+
+  #about p:not(:last-child) { margin-bottom: 1.4rem; }
+  #about p:last-child { font-size: 1.2em; }
+  #about .max-w-lg, #about .max-w-lg > div { padding: 0 !important; }
+  #about canvas { max-width: 100%; height: auto; }
+
+  #experience .py-20 { padding: 5rem var(--gutter) 0; }
+  #experience h2 { font-size: 2rem; margin-bottom: .5rem; }
+  #experience .sticky { position: relative; top: 0; }
+  #experience .left-3 { left: calc(var(--gutter) - 20px); }
+  #experience .left-8 { left: calc(var(--gutter) - 1px); }
+  #experience .pl-20 {
+    padding-inline: calc(var(--gutter) + 1.5rem) var(--gutter) !important;
+    min-width: 0;
+  }
+
+  #experience h3 {
+    font-size: .925rem;
+    line-height: 2.5rem;
+    margin-bottom: .4rem;
+    color: #b9b9b9;
+  }
+
+  #experience h4 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .65rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  #experience .grid { gap: .625rem; margin-top: 1rem; }
+  #experience .mb-8 { margin-bottom: 1rem; }
+  #experience .grid img { height: auto; }
+  #experience .grid.mt-8 { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  #experience .grid p { font-size: .875rem; line-height: 1.55; }
+  #experience .pb-20 { padding-bottom: 2rem; }
+
+  #projects > section { padding-inline: var(--gutter); max-width: 36rem; }
+  #projects .gap-12 { gap: 1.75rem; }
+  #projects h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); text-wrap: balance; }
+  #projects section p { font-size: .9375rem; margin-top: 1rem; }
+  #projects .flex-row { padding: 0; gap: 1.25rem !important; }
+  #projects .flex-row > div {
+    height: auto !important;
+    aspect-ratio: 1.38;
+  }
+  #projects .flex-row > div > .absolute.flex {
+    top: .75rem;
+    right: .75rem;
+    translate: none;
+  }
+  #projects .flex-row [title] { padding: 9px; }
+  #projects .flex-row > div > span {
+    right: 1rem !important;
+    white-space: normal !important;
+    font-size: clamp(1rem, 4.8vw, 1.375rem) !important;
+  }
+
+  /* Stack the heading above the list. Keep every skill readable on
+     browsers that scroll fixed background gradients with the text. */
+  #skills { padding: 5rem var(--gutter) 0; }
+  #skills header {
+    display: block;
+    position: relative;
+    top: auto;
+    margin: 0;
+    font-size: clamp(1.5rem, 7.7vw, 2.75rem);
+  }
+  #skills h1 {
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-bottom: 1rem;
+  }
+  #skills h1 > span:first-child { font-size: .875rem; letter-spacing: .2em; color: #e8702a; }
+  #skills header section { padding: 0 !important; }
+  #skills ul { margin: 0; width: 100%; text-align: left; }
+  #skills li {
+    padding-block: .32em;
+    border-bottom: 1px solid #ffffff1a;
+    background: none;
+    color: #ddd;
+  }
+  #skills main { height: auto; }
+  #skills main section { padding: 3rem 0 0; }
+  #skills main section p { animation: none; }
+
+  #resume { height: 80svh; min-height: 28rem; }
+  #resume h1, footer h2 {
+    font-size: clamp(2rem, 9vw, 3.25rem) !important;
+    padding: 0;
+    text-wrap: balance;
+  }
+  #resume + section { padding-block: 2rem; min-height: auto; }
+  #contact { min-height: auto; padding: 4rem var(--gutter) 5rem; }
+  #contact > div:first-child { padding: 0; }
+  #contact p.font-syne { font-size: .8125rem; }
+  #contact .gap-0 { gap: .4rem; }
+  #contact .group.uppercase {
+    font-size: clamp(2rem, 12vw, 4.75rem);
+    line-height: 1.15 !important;
+    text-align: left;
+  }
+  footer .mb-24 { margin-bottom: 3rem; }
+  footer h2 span { font-family: inherit; white-space: nowrap; }
+  footer .border-t { color: #999; padding-inline: 1rem; }
+  footer .border-t p { margin: 0; }
+  footer .border-t > div { gap: .5rem; }
+
+  /* Keep both dialogs above the dock and scroll within the panel. */
+  .fixed.inset-0.z-50 { z-index: 110; padding: .75rem; }
+  .fixed.inset-0 > .max-w-5xl {
+    width: 100%;
+    max-width: 32rem;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .fixed.inset-0 > .max-w-5xl > div { flex-shrink: 0; }
+  #projects .fixed .h-64 { height: min(32dvh, 15rem); }
+  #projects .fixed .p-8 { padding: 1.25rem; }
+  #projects .fixed h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  #projects .fixed p { font-size: .9375rem; margin-bottom: 1.25rem; }
+  #projects .fixed .mt-10 { margin-top: 1.5rem; }
+  .fixed .grid-cols-7 { max-width: 22rem; margin-inline: auto; }
+  .fixed input, .fixed select, .fixed textarea { font-size: 1rem; }
+
+  body { cursor: auto !important; }
+  #root .fixed.pointer-events-none.rounded-full { display: none; }
+  #about, #experience, #skills { scroll-margin-top: 3rem; }
+  #projects { scroll-margin-top: 5rem; }
+  nav:has(.top-full) + section h1 { top: max(120px, 15svh); }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      #skills li {
+        animation: mobile-skill-focus linear both;
+        animation-timeline: view();
+        animation-range: cover 25% cover 75%;
+      }
+      @keyframes mobile-skill-focus {
+        0%, 100% { color: #999; }
+        45%, 55% { color: #e8702a; }
+      }
+    }
+  }
+}
